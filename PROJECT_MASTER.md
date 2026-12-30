@@ -12,7 +12,7 @@ Piattaforma commerce-first che rende esplicita e aggregabile la domanda di acqui
 - L'AI è posticipata finché non ci sono dati reali; non può determinare prezzo, disponibilità o stato transazionale.
 
 ## Stato
-M1 — base web e Demand Card implementate nel repository. M2 — persistenza SQLite via Prisma e API implementate; autenticazione e deployment production non ancora collegati/verificati. Nessuna fonte commerciale, sistema di pagamento o provider AI è collegato.
+M1 — base web e Demand Card implementate. M2 — persistenza SQLite, API, validazione condivisa, ricerca/filtro, gestione errori, 9 test automatici e GitHub Actions implementati. Questo resta un MVP locale, non pronto per deployment pubblico: manca auth/ownership/moderazione e SQLite è solo per sviluppo. Nessuna fonte commerciale, sistema di pagamento o provider AI è collegato. Vedere `MVP_REVIEW.md`, `BETA_READINESS.md` e `DEPENDENCY_AUDIT.md`.
 
 ## Criteri di verità
 Richieste e metriche devono derivare dal database. Offerte esterne devono citare fonte, merchant, URL, timestamp e autorizzazione/diritti d'immagine. Distinguere IMPORTED, VERIFIED, AFFILIATE_ACTIVE, DIRECT e COLLECTIVE_CONFIRMED. Non mostrare contatori fittizi.
