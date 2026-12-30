@@ -15,8 +15,12 @@ Thumbs.db
 
 # Node / Python (quando arriverà codice)
 node_modules/
+.next/
 dist/
 build/
+*.db
+*.db-journal
+*.tsbuildinfo
 __pycache__/
 *.pyc
 .venv/
