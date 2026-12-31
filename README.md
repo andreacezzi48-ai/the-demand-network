@@ -1,44 +1,43 @@
 # The Demand Network
 
-> **Stato:** early concept / validazione in corso — questo repository è pubblico e condivisibile per raccogliere feedback, contributi e collaborazioni.
+Piattaforma internazionale, generalista, social-commerce e AI-native che parte dalla domanda: gli utenti dichiarano cosa desiderano, budget e condizioni; le richieste possono diventare segnali aggregati per commercianti e community. Non è un marketplace verticale né un checkout: la beta non promette offerte o sconti non verificati.
 
-**The Demand Network** è un progetto AI-first per intercettare, aggregare e instradare domanda reale verso chi può rispondere con un output misurabile. L'obiettivo non è un'altra piattaforma generica: è un wedge verticale stretto, una beta a basso capitale entro 30 giorni e un workflow ripetuto con valore verificabile.
+## Avvio locale
 
-## La tesi in breve
+Richiede Node.js 20+. Copia `.env.example` in `.env`, installa le dipendenze e inizializza SQLite:
 
-- **Problema:** la domanda esiste ma è frammentata — segnali sparsi, canali non coordinati, follow-up lento o assente.
-- **Wedge:** primo segmento verticale con un evento doloroso preciso e un output condivisibile in tempi brevi.
-- **Beta:** concierge prima, automazione dopo. Input minimo → output misurabile → pagamento per un risultato reale.
-- **Moat:** dati di processo raccolti con consenso, workflow incorporato e distribuzione — non una semplice chiamata a un modello AI.
-- **Kill criteria:** se entro la beta non emergono pagamento e retention, il progetto si restringe o si ferma.
-
-## Struttura del repository
-
-```
-the-demand-network/
-├── README.md          # questo file
-├── docs/
-│   └── ROADMAP.md     # piano di validazione e beta
-├── LICENSE            # MIT
-└── .github/
-    └── CONTRIBUTING.md
+```bash
+npm install
+npx prisma generate
+npx prisma db push
+npm run dev
 ```
 
-## Roadmap pubblica
+Apri `http://localhost:3000`. Pubblica una Demand Card dal modulo: viene salvata nel database e appare nel feed. L'API v0 è descritta in [`API_CONTRACT.md`](API_CONTRACT.md).
 
-Vedi [`docs/ROADMAP.md`](docs/ROADMAP.md) per fasi, metriche e criteri di stop.
+Verifiche locali: `npm test`, `npm run typecheck` e `npm run build`. GitHub Actions esegue gli stessi controlli, oltre a validazione e generazione Prisma.
 
-## Contribuire
+## Stato effettivo
+MVP con Next.js, TypeScript strict, API server-side, test e Prisma/SQLite. La categoria Demand è testo libero facoltativo, senza enum di settori. Non esporre a utenti pubblici: richieste e dettagli sono pubblici, chiunque può leggere e creare, e non esistono autenticazione, ownership, modifica/cancellazione o moderazione. Non sono ancora collegati provider di catalogo/affiliazione, AI, email, pagamenti o database di produzione. Il feed iniziale vuoto è intenzionale: nessun dato commerciale viene simulato.
 
-Repository aperto a feedback e contributi. Leggi [`/.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) e apri una issue o una pull request.
-
-## Licenza
-
-MIT — vedi [`LICENSE`](LICENSE).
-
-## Contatti
-
-Autore: **Andrès** (Growth) · GitHub: [@andreacezzi48-ai](https://github.com/andreacezzi48-ai)
-
----
-*Repository pubblico creato il 29 dicembre 2026. Le affermazioni su mercato e pricing sono ipotesi da testare, non promesse.*
+## Documentazione
+- [Project master](PROJECT_MASTER.md)
+- [Architettura](ARCHITECTURE.md)
+- [Roadmap](DEVELOPMENT_ROADMAP.md)
+- [Schema dati](DATABASE_SCHEMA.md)
+- [Sourcing prodotti](PRODUCT_SOURCING.md)
+- [Readiness beta privata](BETA_READINESS.md)
+- [Valutazione MVP e sprint successivo](MVP_REVIEW.md)
+- [Audit dipendenze](DEPENDENCY_AUDIT.md)
+- [Changelog](CHANGELOG.md)
+- [Architettura globale](GLOBAL_ARCHITECTURE.md)
+- [Modello dati prodotto globale](GLOBAL_PRODUCT_DATA_MODEL.md)
+- [Sourcing prodotti universale](UNIVERSAL_PRODUCT_SOURCING.md)
+- [Demand Engine universale](UNIVERSAL_DEMAND_ENGINE.md)
+- [Architettura globale di matching](GLOBAL_MATCHING_ARCHITECTURE.md)
+- [Seller e Offer Engine](SELLER_AND_OFFER_ENGINE.md)
+- [Specifica Social Commerce](SOCIAL_COMMERCE_SPEC.md)
+- [Architettura AI](AI_ARCHITECTURE.md)
+- [Internazionalizzazione e sicurezza](INTERNATIONALIZATION_AND_SECURITY.md)
+- [Piano di esecuzione](DEVELOPMENT_EXECUTION_PLAN.md)
+- [Costi e monetizzazione](COST_AND_MONETIZATION_MODEL.md)
