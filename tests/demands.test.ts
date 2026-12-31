@@ -29,12 +29,14 @@ describe('Demand validation', () => {
   it('accepts valid requests and defaultable optional fields', () => {
     const parsed = demandSchema.parse({ title: 'Richiesta valida', category: 'Casa', budgetMax: 1500 });
     expect(parsed.description).toBe('');
+    expect(demandSchema.parse({ title: 'Senza categoria', budgetMax: 1500 }).category).toBe('');
     expect(parsed.quantity).toBe(1);
     expect(parsed.country).toBe('IT');
   });
 
-  it('rejects invalid categories, budgets, country codes and quantities', () => {
-    expect(demandSchema.safeParse({ ...validDemand, category: 'Fittizia' }).success).toBe(false);
+  it('accepts categories outside the starter set and rejects oversized category, budget, country and quantity', () => {
+    expect(demandSchema.safeParse({ ...validDemand, category: 'Musica / strumenti artigianali' }).success).toBe(true);
+    expect(demandSchema.safeParse({ ...validDemand, category: 'x'.repeat(101) }).success).toBe(false);
     expect(demandSchema.safeParse({ ...validDemand, budgetMax: MAX_BUDGET_CENTS + 1 }).success).toBe(false);
     expect(demandSchema.safeParse({ ...validDemand, country: 'ITA' }).success).toBe(false);
     expect(demandSchema.safeParse({ ...validDemand, quantity: 0 }).success).toBe(false);
@@ -68,13 +70,13 @@ describe('/api/demands', () => {
   });
 
   it('retrieves requests using text and category filters', async () => {
-    findMany.mockResolvedValue([{ id: 'd-1', ...validDemand }]);
-    const response = await GET(request('http://localhost/api/demands?q=cuffie&category=Tecnologia'));
+    findMany.mockResolvedValue([{ id: 'd-1', ...validDemand, category: 'Musica / strumenti' }]);
+    const response = await GET(request('http://localhost/api/demands?q=cuffie&category=Musica%20%2F%20strumenti'));
     expect(response.status).toBe(200);
     expect((await response.json()).demands).toHaveLength(1);
     expect(findMany).toHaveBeenCalledWith(expect.objectContaining({
       where: expect.objectContaining({
-        category: 'Tecnologia',
+        category: 'Musica / strumenti',
         OR: [{ title: { contains: 'cuffie' } }, { description: { contains: 'cuffie' } }]
       }),
       take: 100

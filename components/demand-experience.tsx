@@ -1,7 +1,7 @@
 'use client';
 
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { demandCategories, demandSchema, MAX_BUDGET_CENTS, MAX_QUANTITY } from '@/lib/demand';
+import { demandSchema, MAX_BUDGET_CENTS, MAX_QUANTITY } from '@/lib/demand';
 
 type Demand = {
   id: string;
@@ -127,13 +127,13 @@ export function DemandExperience() {
         <div className="section-heading"><div><p className="eyebrow dark">IL PUNTO DI PARTENZA</p><h2 id="feed-title">Le richieste<br/><em>in primo piano.</em></h2></div><p>Le schede mostrate sono richieste effettivamente pubblicate. Non ci sono ancora offerte commerciali collegate.</p></div>
         <div className="feed-tools">
           <label className="search"><span aria-hidden="true">⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cerca nelle richieste" aria-label="Cerca per titolo o descrizione"/></label>
-          <label className="category-filter">Categoria<select value={category} onChange={(event) => setCategory(event.target.value)} aria-label="Filtra per categoria"><option value="">Tutte le categorie</option>{demandCategories.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
+          <label className="category-filter">Categoria<input value={category} onChange={(event) => setCategory(event.target.value)} placeholder="Filtra per categoria" aria-label="Filtra per categoria" maxLength={100}/></label>
           <span className="live-label">{loading ? 'CARICAMENTO…' : `${demands.length} ${demands.length === 1 ? 'RICHIESTA' : 'RICHIESTE'} TROVATE`}</span>
         </div>
         <div aria-live="polite" aria-busy={loading}>
           {feedError ? <div className="feed-error" role="alert">{feedError}<button type="button" className="retry-button" onClick={() => void load()}>Riprova</button></div>
             : loading ? <div className="empty">Caricamento richieste…</div>
-              : demands.length ? <div className="demand-grid">{demands.map((demand) => <article className="demand-card" key={demand.id}><div className="demand-top"><span className="category">{demand.category}</span><span className="country">{demand.country}</span></div><h3>{demand.title}</h3><p>{demand.description || 'Nessun dettaglio aggiuntivo.'}</p><div className="demand-bottom"><span>Budget massimo<strong>{(demand.budgetMax / 100).toLocaleString('it-IT', { style: 'currency', currency: demand.currency })}</strong></span><span>Quantità<strong>{demand.quantity}</strong></span></div><small className="demand-date">Pubblicata il {new Date(demand.createdAt).toLocaleDateString('it-IT')}</small></article>)}</div>
+              : demands.length ? <div className="demand-grid">{demands.map((demand) => <article className="demand-card" key={demand.id}><div className="demand-top"><span className="category">{demand.category || 'Categoria non specificata'}</span><span className="country">{demand.country}</span></div><h3>{demand.title}</h3><p>{demand.description || 'Nessun dettaglio aggiuntivo.'}</p><div className="demand-bottom"><span>Budget massimo<strong>{(demand.budgetMax / 100).toLocaleString('it-IT', { style: 'currency', currency: demand.currency })}</strong></span><span>Quantità<strong>{demand.quantity}</strong></span></div><small className="demand-date">Pubblicata il {new Date(demand.createdAt).toLocaleDateString('it-IT')}</small></article>)}</div>
                 : <div className="empty-state"><div className="empty-icon" aria-hidden="true">＋</div><div><h3>{query || category ? 'Nessuna richiesta trovata.' : 'Qui la domanda è tutta da scrivere.'}</h3><p>{query || category ? 'Modifica la ricerca o il filtro. Puoi anche pubblicare una nuova richiesta.' : 'Non mostriamo contenuti inventati. Pubblica la prima richiesta e dai inizio alla rete.'}</p><a href="#create" className="text-link dark-link">Crea una richiesta <span aria-hidden="true">↗</span></a></div></div>}
         </div>
       </section>
@@ -144,7 +144,7 @@ export function DemandExperience() {
           <div className="form-head"><span>NUOVA DEMAND CARD</span><span>01 / 01</span></div>
           <label htmlFor="demand-title">Cosa vuoi trovare?<input id="demand-title" name="title" required minLength={4} maxLength={100} autoComplete="off" placeholder="Es. Cuffie wireless con cancellazione rumore" aria-describedby="title-hint"/><small id="title-hint" className="field-hint">Da 4 a 100 caratteri.</small></label>
           <label htmlFor="demand-description">Dettagli <span className="optional">FACOLTATIVO</span><textarea id="demand-description" name="description" maxLength={1000} placeholder="Descrivi le caratteristiche che contano per te…" rows={3}/></label>
-          <div className="form-row"><label htmlFor="demand-category">Categoria<select id="demand-category" name="category" required defaultValue=""><option value="" disabled>Seleziona</option>{demandCategories.map((item) => <option key={item} value={item}>{item}</option>)}</select></label><label htmlFor="demand-budget">Budget massimo (€)<input id="demand-budget" name="budget" required type="number" min="0.01" max={MAX_BUDGET_CENTS / 100} step="0.01" inputMode="decimal" placeholder="150"/></label></div>
+          <div className="form-row"><label htmlFor="demand-category">Categoria o tipo <span className="optional">FACOLTATIVA</span><input id="demand-category" name="category" maxLength={100} autoComplete="off" placeholder="Puoi lasciarla vuota"/></label><label htmlFor="demand-budget">Budget massimo (€)<input id="demand-budget" name="budget" required type="number" min="0.01" max={MAX_BUDGET_CENTS / 100} step="0.01" inputMode="decimal" placeholder="150"/></label></div>
           <div className="form-row"><label htmlFor="demand-quantity">Quantità<input id="demand-quantity" name="quantity" type="number" min="1" max={MAX_QUANTITY} step="1" defaultValue="1"/></label><label htmlFor="demand-country">Paese (codice ISO)<input id="demand-country" name="country" minLength={2} maxLength={2} pattern="[A-Za-z]{2}" defaultValue="IT" autoCapitalize="characters" aria-label="Codice paese a due lettere"/></label></div>
           <label htmlFor="demand-urgency">Tempistica<select id="demand-urgency" name="urgency" defaultValue="Flexible"><option>Flexible</option><option>Entro 7 giorni</option><option>Urgente</option></select></label>
           {formError && <p className="form-error" role="alert">{formError}</p>}{success && <p className="form-success" role="status">{success}</p>}
